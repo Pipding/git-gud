@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# git web: open the origin remote of the current repo in the default browser
+
+url=$(git remote get-url origin) || exit 1
+
+# Convert SSH-style remotes to browsable https URLs
+case "$url" in
+    ssh://*)         url="${url#ssh://}"; url="${url#*@}"
+                     url="https://$(echo "$url" | sed -E 's#^([^/:]+)(:[0-9]+)?#\1#')" ;;
+    *@*:*)           url="${url#*@}"; url="https://${url/://}" ;;
+esac
+url="${url%.git}"
+
+xdg-open "$url" >/dev/null 2>&1 &
