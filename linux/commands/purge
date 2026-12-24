@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# git purge: delete local branches whose changes are already in the remote's
+# default branch, including branches with no changes of their own
+
+# True if every change on branch $1 is already in $default
+is_merged() {
+    local ref="refs/heads/$1" base squashed out
+
+    # Regular merges, fast-forwards and branches with no commits of their own
+    git merge-base --is-ancestor "$ref" "$default" && return 0
+
+    # Squash merges: squash the branch into a temporary commit and look for the
+    # same patch in the default branch
+    base=$(git merge-base "$default" "$ref") || return 1
+    squashed=$(git -c user.name=git-purge -c user.email=git-purge@localhost \
+        commit-tree "$ref^{tree}" -p "$base" -m "git purge") || return 1
+    out=$(git cherry "$default" "$squashed") || return 1
+    [[ $out == -* ]] && return 0
+
+    # Rebase merges: look for each commit's patch in the default branch. This
+    # check ignores merge commits, so don't trust it if the branch has any.
+    out=$(git rev-list --merges "$default..$ref") || return 1
+    [[ -z $out ]] || return 1
+    out=$(git cherry "$default" "$ref") || return 1
+    [[ -n $out ]] && ! grep -q '^+' <<<"$out"
+}
+
+echo "Fetching from origin"
+git fetch --prune origin || exit 1
+
+# origin/HEAD is missing in some clones, and dangles if the default was renamed
+if ! git rev-parse --verify --quiet refs/remotes/origin/HEAD >/dev/null; then
+    git remote set-head origin --auto >/dev/null || exit 1
+fi
+default=$(git symbolic-ref refs/remotes/origin/HEAD) || exit 1
+default_name="${default#refs/remotes/origin/}"
+
+# List "<gone|live> <branch>", leaving out branches checked out in any worktree
+format='%(if)%(worktreepath)%(then)%(else)%(if:equals=[gone])%(upstream:track)%(then)gone%(else)live%(end) %(refname:lstrip=2)%(end)'
+branches=$(git for-each-ref --format="$format" refs/heads) || exit 1
+
+merged=()
+unconfirmed=()
+while read -r state branch; do
+    [[ -z $branch || $branch == "$default_name" ]] && continue
+    if is_merged "$branch"; then
+        merged+=("$branch")
+    elif [[ $state == gone ]]; then
+        unconfirmed+=("$branch")
+    fi
+done <<<"$branches"
+
+if ((${#unconfirmed[@]})); then
+    echo
+    echo "Keeping these branches. They're gone from the remote but may have unmerged work:"
+    printf '  %s\n' "${unconfirmed[@]}"
+fi
+
+echo
+if ((${#merged[@]} == 0)); then
+    echo "No branches to delete"
+    exit 0
+fi
+
+echo "These branches have no changes that aren't in origin/$default_name:"
+printf '  %s\n' "${merged[@]}"
+echo
+read -r -p "Delete them? [y/N] " answer
+if [[ $answer != [yY] ]]; then
+    echo "Nothing deleted"
+    exit 0
+fi
+
+git branch -D -- "${merged[@]}"
