@@ -10,6 +10,9 @@ if not errorlevel 1 (
         @echo Removed git %%~nf
     )
 
+    rem Older versions also installed a switch command
+    git config --global --unset alias.switch git-gud
+
     echo Purging install directory
 
     @RD /S /Q "c:\git-gud\"
