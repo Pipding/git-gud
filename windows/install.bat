@@ -3,6 +3,10 @@
 git --version
 
 if not errorlevel 1 (
+    rem Clean up the switch command installed by older versions
+    if exist c:\git-gud\switch.bat del c:\git-gud\switch.bat
+    git config --global --unset alias.switch git-gud
+
     echo Copying commands to install directory
 
     xcopy /s .\commands c:\git-gud\
@@ -16,6 +20,6 @@ if not errorlevel 1 (
     pause
 ) else (
     echo Git doesn't appear to be available
-    echo Try adding git to your PATH variable or running this command from the location where you normaly use git
+    echo Try adding git to your PATH variable or running this command from the location where you normally use git
     pause
 )
