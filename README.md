@@ -4,7 +4,7 @@
 # git-gud
 Hey. Welcome to my collection of scripts and git aliases to make day-to-day git operations a little simpler.
 
-All of the commands work on Windows. On Linux and macOS, all of them except `git switch` are available.
+All of the commands work on Windows, Linux and macOS.
 # Installation
 Clone the repository or download [a release](https://github.com/Pipding/git-gud/releases).
 
@@ -36,17 +36,8 @@ It never deletes the default branch, or any branch that's currently checked out 
 
 If a branch has been deleted from the remote but its changes can't be found in the default branch, it's kept and listed so you can check it yourself. This can happen when a PR was closed without merging, when you have unpushed commits, or when the changes were altered during the merge.
 
-## git switch
-A combination of `git branch` and `git checkout`
-This command creates a new branch and checks it out.
-Example:
-
-    git switch add_linux_support
-
-  
-
 ## git switchup
-This is the git switch command but it also runs `git push --set-upstream origin branch_name` because let's be honest who bothers to remember that syntax?
+Creates a new branch, checks it out and runs `git push --set-upstream origin branch_name` because let's be honest who bothers to remember that syntax?
 
 Example:
 
