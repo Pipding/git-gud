@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# git switchup: create a branch, check it out and push it to origin
+
+if [[ $# -ne 1 || -z $1 ]]; then
+    echo "usage: git switchup new_branch_name" >&2
+    exit 1
+fi
+
+git checkout -b "$1" && git push --set-upstream origin HEAD
