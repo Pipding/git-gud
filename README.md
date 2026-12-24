@@ -10,7 +10,7 @@ Clone the repository or download [a release](https://github.com/Pipding/git-gud/
 
 **Windows:** Inside you'll find a "windows" folder containing an install file. Run this from your command line of choice or by double-clicking the file.
 
-**Linux:** Run `./linux/install.sh`.
+**Linux:** Run `./unix/install.sh`.
 
 ***Note: This install script uses git so make sure you have git available from wherever it runs. If you're want to double click the file, this means having git in your PATH variable.***
 
