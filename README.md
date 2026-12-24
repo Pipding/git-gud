@@ -4,7 +4,7 @@
 # git-gud
 Hey. Welcome to my collection of scripts and git aliases to make day-to-day git operations a little simpler.
 
-All of the commands work on Windows. On Linux and macOS, only `git purge` and `git web` are available so far.
+All of the commands work on Windows. On Linux and macOS, only `git admit`, `git purge` and `git web` are available so far.
 # Installation
 Clone the repository or download [a release](https://github.com/Pipding/git-gud/releases).
 

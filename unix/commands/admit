@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# git admit: add all changes, including untracked files, and commit them
+
+if [[ $# -ne 1 || -z $1 ]]; then
+    echo 'usage: git admit "message"' >&2
+    exit 1
+fi
+
+git add . && git commit -am "$1"
