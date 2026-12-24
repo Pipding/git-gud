@@ -4,13 +4,13 @@
 # git-gud
 Hey. Welcome to my collection of scripts and git aliases to make day-to-day git operations a little simpler.
 
-All of the commands work on Windows. On Linux, only `git purge` and `git web` are available so far.
+All of the commands work on Windows. On Linux and macOS, only `git purge` and `git web` are available so far.
 # Installation
 Clone the repository or download [a release](https://github.com/Pipding/git-gud/releases).
 
 **Windows:** Inside you'll find a "windows" folder containing an install file. Run this from your command line of choice or by double-clicking the file.
 
-**Linux:** Run `./unix/install.sh`.
+**Linux and macOS:** Run `./unix/install.sh`.
 
 ***Note: This install script uses git so make sure you have git available from wherever it runs. If you're want to double click the file, this means having git in your PATH variable.***
 

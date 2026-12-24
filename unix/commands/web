@@ -11,4 +11,8 @@ case "$url" in
 esac
 url="${url%.git}"
 
-xdg-open "$url" >/dev/null 2>&1 &
+if [[ $(uname -s) == Darwin ]]; then
+    open "$url"
+else
+    xdg-open "$url" >/dev/null 2>&1 &
+fi
