@@ -1,7 +1,7 @@
 @echo off
 
 IF [%1] == [] (
-    echo Missing branch name & echo usage: git admit new_branch_name
+    echo Missing branch name & echo usage: git switchup new_branch_name
 ) ELSE (
     echo Creating new branch
     git branch %1
